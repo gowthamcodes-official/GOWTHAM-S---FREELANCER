@@ -1,0 +1,318 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Theme variables and base defaults */
+:root {
+  --bg-cyber: #09090b;
+  --card-cyber: #000000;
+  --text-cyber: #f4f4f5;
+  --muted-cyber: #a1a1aa;
+  --border-cyber: rgba(255, 255, 255, 0.05);
+  --pill-cyber: rgba(24, 24, 27, 0.6);
+  --grid-color: rgba(255, 255, 255, 0.03);
+  --radial-from: #18181b;
+  --radial-via: #09090b;
+  --radial-to: #09090b;
+  --glow-violet: rgba(139, 92, 246, 0.05);
+  --glow-sky: rgba(14, 165, 233, 0.05);
+}
+
+.theme-cyber-light {
+  --bg-cyber: #faf8f5; /* Premium soft warm studio alabaster */
+  --card-cyber: #ffffff; /* Crisp pure white cards */
+  --text-cyber: #18181b; /* Sophisticated deep charcoal instead of harsh pure black */
+  --muted-cyber: #52525b; /* Muted slate zinc-600 */
+  --border-cyber: rgba(24, 24, 27, 0.08); /* Sophisticated subtle outline */
+  --pill-cyber: rgba(24, 24, 27, 0.04); /* Sleek container pill backdrop */
+  --grid-color: rgba(24, 24, 27, 0.025); /* Ultra-refined grid line styling */
+  --radial-from: #fff1e6; /* Soft warm glow transition from top */
+  --radial-via: #faf8f5;
+  --radial-to: #faf8f5;
+  --glow-violet: rgba(234, 88, 12, 0.04); /* Warm amber-orange ambient bleed */
+  --glow-sky: rgba(24, 24, 27, 0.01);
+}
+
+/* Custom utility elements matching variables */
+.bg-cyber-radial {
+  background-image: radial-gradient(ellipse at top, var(--radial-from), var(--radial-via), var(--radial-to));
+  transition: background-image 0.35s ease;
+}
+
+.bg-cyber-grid {
+  background-image: linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+                    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+  transition: background-image 0.35s ease;
+}
+
+.bg-cyber-glow-violet {
+  background-color: var(--glow-violet);
+  transition: background-color 0.35s ease;
+}
+
+.bg-cyber-glow-sky {
+  background-color: var(--glow-sky);
+  transition: background-color 0.35s ease;
+}
+
+/* High contrast Cyber-Light override rules */
+.theme-cyber-light body,
+.theme-cyber-light .min-h-screen {
+  background-color: var(--bg-cyber) !important;
+  color: var(--text-cyber) !important;
+}
+
+/* Background conversions */
+.theme-cyber-light .bg-zinc-950,
+.theme-cyber-light .bg-zinc-950\/40,
+.theme-cyber-light .bg-zinc-950\/90,
+.theme-cyber-light .bg-zinc-950\/95 {
+  background-color: var(--card-cyber) !important;
+}
+
+.theme-cyber-light .bg-zinc-950\/80 {
+  background-color: rgba(250, 248, 245, 0.85) !important; /* Soft warm translucent alabaster background for scrolled nav */
+}
+
+.theme-cyber-light .bg-zinc-900,
+.theme-cyber-light .bg-zinc-900\/40,
+.theme-cyber-light .bg-zinc-900\/60,
+.theme-cyber-light .bg-zinc-900\/30 {
+  background-color: var(--pill-cyber) !important;
+}
+
+.theme-cyber-light .bg-zinc-900\/80 {
+  background-color: rgba(24, 24, 27, 0.08) !important; /* Clear dark-gray hover state in light mode */
+}
+
+.theme-cyber-light .bg-white\/10 {
+  background-color: rgba(24, 24, 27, 0.06) !important; /* Visible light grey backdrop for active desktop nav tab */
+}
+
+/* Border conversions */
+.theme-cyber-light .border-white\/5,
+.theme-cyber-light .border-white\/10 {
+  border-color: var(--border-cyber) !important;
+}
+
+/* Text conversions */
+.theme-cyber-light .text-white,
+.theme-cyber-light .text-zinc-100 {
+  color: var(--text-cyber) !important;
+}
+
+.theme-cyber-light .text-zinc-400,
+.theme-cyber-light .text-zinc-300 {
+  color: var(--muted-cyber) !important;
+}
+
+.theme-cyber-light .text-zinc-500 {
+  color: #71717a !important;
+}
+
+/* Orange, Black, & White Accent Mapping for Light Mode */
+.theme-cyber-light .text-violet-400,
+.theme-cyber-light .text-sky-400,
+.theme-cyber-light .text-orange-400 {
+  color: #ea580c !important; /* Vibrant Orange */
+}
+
+.theme-cyber-light .text-violet-300,
+.theme-cyber-light .text-sky-300 {
+  color: #c2410c !important; /* Rich deep orange */
+}
+
+.theme-cyber-light .text-emerald-400 {
+  color: #18181b !important; /* Sophisticated deep charcoal */
+}
+
+.theme-cyber-light .border-violet-500\/30,
+.theme-cyber-light .border-violet-500\/40,
+.theme-cyber-light .border-sky-500\/20 {
+  border-color: rgba(234, 88, 12, 0.2) !important; /* Elegant thin orange borders */
+}
+
+.theme-cyber-light .border-white\/5,
+.theme-cyber-light .border-white\/10 {
+  border-color: var(--border-cyber) !important; /* Clean, thin warm-minimalist border frame */
+}
+
+.theme-cyber-light .bg-violet-500\/10,
+.theme-cyber-light .bg-violet-500\/15,
+.theme-cyber-light .bg-violet-500\/20,
+.theme-cyber-light .bg-violet-600\/10,
+.theme-cyber-light .bg-sky-600\/10,
+.theme-cyber-light .bg-emerald-600\/5,
+.theme-cyber-light .bg-emerald-600\/10 {
+  background-color: rgba(234, 88, 12, 0.05) !important; /* Soft warm orange/amber backdrops */
+}
+
+/* Gradient Adjustments for Light Mode */
+.theme-cyber-light .from-zinc-950 {
+  --tw-gradient-from: var(--card-cyber) !important;
+  --tw-gradient-to: transparent !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-via, var(--tw-gradient-from) 40%, transparent), var(--tw-gradient-to) !important;
+}
+
+.theme-cyber-light .via-zinc-950\/20 {
+  --tw-gradient-via: rgba(24, 24, 27, 0.02) !important;
+}
+
+.theme-cyber-light .via-zinc-950\/40 {
+  --tw-gradient-via: rgba(24, 24, 27, 0.04) !important;
+}
+
+/* Linear/Radial Gradient conversions to orange & deep charcoal */
+.theme-cyber-light .from-violet-600 {
+  --tw-gradient-from: #ea580c !important;
+  --tw-gradient-to: #18181b !important;
+  --tw-gradient-stops: var(--tw-gradient-from), #ea580c, var(--tw-gradient-to) !important;
+}
+
+.theme-cyber-light .from-violet-400 {
+  --tw-gradient-from: #18181b !important;
+  --tw-gradient-to: #ea580c !important;
+  --tw-gradient-stops: var(--tw-gradient-from), #ea580c, var(--tw-gradient-to) !important;
+}
+
+.theme-cyber-light .via-fuchsia-400 {
+  --tw-gradient-via: #ea580c !important;
+}
+
+.theme-cyber-light .to-sky-400 {
+  --tw-gradient-to: #18181b !important;
+}
+
+.theme-cyber-light .to-sky-500 {
+  --tw-gradient-to: #ea580c !important;
+}
+
+/* Selection background */
+.theme-cyber-light *::selection {
+  background-color: rgba(234, 88, 12, 0.15) !important;
+  color: #18181b !important;
+}
+
+/* Custom styles for glowing details */
+.glow-text-violet {
+  text-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+}
+
+.glow-text-cyan {
+  text-shadow: 0 0 20px rgba(14, 165, 233, 0.4);
+}
+
+/* Custom scrollbars for a sleek terminal feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-cyber);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-cyber);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-cyber);
+}
+
+/* Print Media Stylesheet for clean resume documentation formatting */
+@media print {
+  /* Hide standard screen elements completely */
+  .print\:hidden {
+    display: none !important;
+  }
+
+  /* Force print resume container to display */
+  .hidden.print\:block {
+    display: block !important;
+  }
+
+  /* Core resets for clean, crisp ink-saving typography */
+  html, body {
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #09090b !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+    font-size: 11pt !important;
+    line-height: 1.4 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Page margins configuration */
+  @page {
+    size: letter portrait;
+    margin: 1.2cm;
+  }
+
+  /* Avoid page-breaks cutting inside job entries, skills matrix or testimonials */
+  .page-break-inside-avoid,
+  .print-resume-document > div {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Render high contrast thin border lines on print */
+  .print-resume-document h2 {
+    border-bottom: 1.5px solid #09090b !important;
+  }
+  
+  .print-resume-document .border-zinc-300 {
+    border-color: #d4d4d8 !important;
+  }
+
+  .print-resume-document .border-zinc-100 {
+    border-color: #f4f4f5 !important;
+  }
+
+  .print-resume-document .bg-zinc-50 {
+    background-color: #f9f9fb !important;
+    border-color: #e4e4e7 !important;
+  }
+
+  .print-resume-document .bg-zinc-100 {
+    background-color: #f4f4f5 !important;
+  }
+
+  /* Text color safety */
+  .print-resume-document h1,
+  .print-resume-document h2,
+  .print-resume-document h3 {
+    color: #09090b !important;
+  }
+
+  .print-resume-document p,
+  .print-resume-document li,
+  .print-resume-document span {
+    color: #27272a !important;
+  }
+
+  .print-resume-document .text-zinc-400,
+  .print-resume-document .text-zinc-500 {
+    color: #71717a !important;
+  }
+
+  /* Single-column grid overrides specifically for print-resume layout */
+  .print-resume-document .grid {
+    display: grid !important;
+  }
+
+  /* Ensure print margins/paddings stay compact */
+  .print-resume-document {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
