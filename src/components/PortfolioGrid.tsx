@@ -149,19 +149,48 @@ export default function PortfolioGrid() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/90 p-4 backdrop-blur-md overflow-y-auto"
+            onClick={() => setSelectedProject(null)}
+            className="fixed inset-0 z-50 overflow-y-auto bg-zinc-950/90 backdrop-blur-md p-3 sm:p-6 md:p-8"
           >
-            <motion.div
-              initial={{ scale: 0.95, y: 15 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.95, y: 15 }}
-              transition={{ type: 'spring', damping: 25, stiffness: 350 }}
-              className="relative w-full max-w-4xl rounded-2xl border border-white/10 bg-zinc-950 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
+            {/* Top Fixed Floating Screen Close Button */}
+            <button
+              onClick={() => setSelectedProject(null)}
+              className="fixed top-4 right-4 sm:top-6 sm:right-6 z-50 flex items-center gap-2 px-3.5 py-2 rounded-full bg-zinc-900/95 hover:bg-zinc-800 border border-white/20 text-white text-xs font-mono font-bold shadow-2xl backdrop-blur-md transition cursor-pointer"
+              aria-label="Close modal"
             >
+              <span>CLOSE</span>
+              <X className="w-4 h-4 text-violet-400" />
+            </button>
+
+            <div className="min-h-full flex items-start sm:items-center justify-center py-4 sm:py-8">
+              <motion.div
+                initial={{ scale: 0.95, y: 15 }}
+                animate={{ scale: 1, y: 0 }}
+                exit={{ scale: 0.95, y: 15 }}
+                transition={{ type: 'spring', damping: 25, stiffness: 350 }}
+                onClick={(e) => e.stopPropagation()}
+                className="relative w-full max-w-4xl rounded-2xl border border-white/10 bg-zinc-950 shadow-2xl overflow-hidden my-auto"
+              >
+                {/* Sticky Header inside Modal Card */}
+                <div className="sticky top-0 z-40 flex items-center justify-between px-5 py-3.5 bg-zinc-950/95 backdrop-blur-md border-b border-white/10">
+                  <div className="flex items-center gap-2 text-xs font-mono text-zinc-400">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                    <span className="uppercase tracking-wider font-semibold text-zinc-300">Project Case Study</span>
+                  </div>
+                  <button
+                    onClick={() => setSelectedProject(null)}
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-mono font-semibold transition cursor-pointer"
+                    aria-label="Close modal"
+                  >
+                    <span>CLOSE</span>
+                    <X className="w-3.5 h-3.5 text-violet-400" />
+                  </button>
+                </div>
+
                 {/* Image Banner Header */}
-              <div className={`relative aspect-video md:h-80 w-full overflow-hidden border-b border-white/5 flex-shrink-0 flex items-center justify-center ${
-                selectedProject.imageFit === 'contain' ? 'bg-white p-6 md:p-8' : 'bg-zinc-900'
-              }`}>
+                <div className={`relative aspect-video md:h-80 w-full overflow-hidden border-b border-white/5 flex items-center justify-center ${
+                  selectedProject.imageFit === 'contain' ? 'bg-white p-6 md:p-8' : 'bg-zinc-900'
+                }`}>
                 <img
                   src={selectedProject.image}
                   alt={selectedProject.title}
@@ -175,14 +204,6 @@ export default function PortfolioGrid() {
                 {selectedProject.imageFit !== 'contain' && (
                   <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/40 to-transparent" />
                 )}
-                
-                {/* Dismiss Button */}
-                <button
-                  onClick={() => setSelectedProject(null)}
-                  className="absolute top-4 right-4 p-2 rounded-full bg-zinc-950/85 hover:bg-zinc-800 border border-white/10 text-zinc-400 hover:text-white transition cursor-pointer z-20 shadow-lg"
-                >
-                  <X className="w-4 h-4" />
-                </button>
 
                 {/* Subtitle Display */}
                 <div className={`absolute bottom-6 left-6 md:left-8 right-6 md:right-auto z-10 ${
@@ -202,8 +223,8 @@ export default function PortfolioGrid() {
                 </div>
               </div>
 
-              {/* Scrollable Core Info */}
-              <div className="flex-grow overflow-y-auto p-6 md:p-8 space-y-8">
+              {/* Core Info Details */}
+              <div className="p-6 md:p-8 space-y-8">
                 {/* Metrics Row */}
                 <div className="grid grid-cols-3 gap-4 border-b border-white/5 pb-6">
                   {selectedProject.metrics.map((m) => (
@@ -248,15 +269,17 @@ export default function PortfolioGrid() {
                     </div>
 
                     <div className="pt-4 border-t border-white/5 flex flex-col sm:flex-row gap-3">
-                      <a
-                        href={selectedProject.githubUrl || "https://github.com/gowthamcodes-official"}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex-grow py-2.5 rounded-lg border border-white/10 hover:border-white/20 text-zinc-300 hover:text-white font-mono text-xs uppercase tracking-wider hover:bg-zinc-900 text-center flex items-center justify-center gap-2"
-                      >
-                        <Github className="w-4 h-4" />
-                        Codebase
-                      </a>
+                      {selectedProject.category !== 'Logo Design' && (
+                        <a
+                          href={selectedProject.githubUrl || "https://github.com/gowthamcodes-official"}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="flex-grow py-2.5 rounded-lg border border-white/10 hover:border-white/20 text-zinc-300 hover:text-white font-mono text-xs uppercase tracking-wider hover:bg-zinc-900 text-center flex items-center justify-center gap-2"
+                        >
+                          <Github className="w-4 h-4" />
+                          Codebase
+                        </a>
+                      )}
                       {selectedProject.demoUrl && (
                         <a
                           href={selectedProject.demoUrl}
@@ -273,8 +296,9 @@ export default function PortfolioGrid() {
                 </div>
               </div>
             </motion.div>
-          </motion.div>
-        )}
+          </div>
+        </motion.div>
+      )}
       </AnimatePresence>
     </div>
   );

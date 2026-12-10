@@ -1,11 +1,17 @@
-/**
+ /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
 
 import { useState, ChangeEvent, FormEvent } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Send, Check, AlertCircle, RefreshCw, Terminal, ArrowRight } from 'lucide-react';
+import { Send, Check, AlertCircle, RefreshCw, Terminal } from 'lucide-react';
+import emailjs from '@emailjs/browser';
+
+const SERVICE_ID = 'service_tfdtm4i';
+const ADMIN_TEMPLATE_ID = 'template_ar2hr3t';
+const AUTOREPLY_TEMPLATE_ID = 'template_o72imgl';
+const PUBLIC_KEY = 'Cm26VHgs2a0AFA1sU';
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -40,7 +46,7 @@ export default function ContactForm() {
     });
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       setStatus('error');
@@ -50,23 +56,22 @@ export default function ContactForm() {
 
     setStatus('submitting');
 
-    // Format the inquiry brief beautifully for Email client redirection
-    const emailSubject = `New Portfolio Inquiry Brief: ${formData.projectType} - ${formData.name}`;
-    const emailBody = `New Inquiry Brief from Portfolio Website 🚀\n\n` +
-      `👤 Name: ${formData.name}\n` +
-      `📧 Email: ${formData.email}\n` +
-      `📂 Project Domain: ${formData.projectType}\n` +
-      `💰 Budget Spectrum: ${formData.budget}\n\n` +
-      `📝 Project Specs:\n${formData.message}\n\n` +
-      `---\n` +
-      `This inquiry was generated from your web portfolio terminal and is destined for gowthamofficial077@gmail.com.`;
+    const templateParams = {
+      name: formData.name,
+      email: formData.email,
+      projectType: formData.projectType,
+      budget: formData.budget,
+      message: formData.message,
+    };
 
-    const mailtoUrl = `mailto:gowthamofficial077@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+    try {
+      // 1. Notify admin
+      await emailjs.send(SERVICE_ID, ADMIN_TEMPLATE_ID, templateParams, PUBLIC_KEY);
 
-    // Slight delay for elegant encrypting animation then open mail client
-    setTimeout(() => {
+      // 2. Auto-reply to the sender
+      await emailjs.send(SERVICE_ID, AUTOREPLY_TEMPLATE_ID, templateParams, PUBLIC_KEY);
+
       setStatus('success');
-      window.location.href = mailtoUrl;
       setFormData({
         name: '',
         email: '',
@@ -74,12 +79,15 @@ export default function ContactForm() {
         budget: 'Standard Business Budget',
         message: '',
       });
-    }, 1200);
+    } catch (err) {
+      console.error('EmailJS error:', err);
+      setStatus('error');
+      setErrorMessage('Something went wrong sending your message. Please try again.');
+    }
   };
 
   return (
     <div className="relative rounded-2xl border border-white/5 bg-zinc-950/40 p-6 md:p-8 backdrop-blur-xl shadow-2xl overflow-hidden">
-      {/* Backlight elements */}
       <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-to-br from-violet-500/10 to-sky-500/5 rounded-full blur-3xl pointer-events-none" />
 
       <AnimatePresence mode="wait">
@@ -113,7 +121,6 @@ export default function ContactForm() {
           </motion.div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-6 relative z-10">
-            {/* Header info */}
             <div className="flex items-center justify-between border-b border-white/5 pb-4">
               <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-white flex items-center gap-2">
                 <Terminal className="w-4 h-4 text-violet-400 animate-pulse" />
@@ -124,7 +131,6 @@ export default function ContactForm() {
               </span>
             </div>
 
-            {/* Error Message */}
             {status === 'error' && (
               <div className="p-3.5 rounded-xl bg-red-500/15 border border-red-500/30 text-red-300 text-xs flex items-center gap-2 font-mono">
                 <AlertCircle className="w-4 h-4 flex-shrink-0" />
@@ -132,9 +138,7 @@ export default function ContactForm() {
               </div>
             )}
 
-            {/* Inputs Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* Name field */}
               <div className="space-y-1.5">
                 <label className="text-[10px] font-mono text-zinc-400 uppercase tracking-widest block">
                   Identifier <span className="text-violet-400">*</span>
@@ -150,7 +154,6 @@ export default function ContactForm() {
                 />
               </div>
 
-              {/* Email field */}
               <div className="space-y-1.5">
                 <label className="text-[10px] font-mono text-zinc-400 uppercase tracking-widest block">
                   Email Target <span className="text-violet-400">*</span>
@@ -166,7 +169,6 @@ export default function ContactForm() {
                 />
               </div>
 
-              {/* Project Category */}
               <div className="space-y-1.5">
                 <label className="text-[10px] font-mono text-zinc-400 uppercase tracking-widest block">
                   Project Domain
@@ -185,7 +187,6 @@ export default function ContactForm() {
                 </select>
               </div>
 
-              {/* Estimated Budget */}
               <div className="space-y-1.5">
                 <label className="text-[10px] font-mono text-zinc-400 uppercase tracking-widest block">
                   Budget Spectrum
@@ -205,7 +206,6 @@ export default function ContactForm() {
               </div>
             </div>
 
-            {/* Project Details */}
             <div className="space-y-1.5">
               <label className="text-[10px] font-mono text-zinc-400 uppercase tracking-widest block">
                 Project Specs <span className="text-violet-400">*</span>
@@ -221,12 +221,10 @@ export default function ContactForm() {
               />
             </div>
 
-            {/* Email Redirection Notice */}
             <p className="text-[10px] font-mono text-zinc-500 text-center leading-relaxed">
-              ⚡ Submitting will instantly open your default email client to securely transmit your pre-filled inquiry brief to gowthamofficial077@gmail.com.
+              ⚡ Submitting will securely transmit your inquiry brief via EmailJS — you'll also get an auto-reply confirmation.
             </p>
 
-            {/* Submit Button */}
             <div className="pt-2">
               <button
                 type="submit"

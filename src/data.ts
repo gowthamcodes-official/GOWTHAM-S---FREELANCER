@@ -1,3 +1,4 @@
+
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
@@ -9,10 +10,10 @@ export const CREATOR_INFO = {
   name: "Gowtham S",
   title: "Web Developer & UI/UX Designer",
   alias: "Gowtham / Freelancer",
-  bio: "A highly passionate Web Developer, UI/UX Architect, and Brand Designer based in Salem, Tamil Nadu. Specialized in building modern, ultra-responsive, SEO-friendly web platforms, intuitive mobile interfaces, and memorable brand logos. Bringing a solid background in Java Full Stack development, React ecosystem, and professional Figma design to build comprehensive client solutions.",
+  bio: "A highly passionate Web Developer, UI/UX Architect, and Brand Designer based in Salem, Tamil Nadu. Specialized in building modern, ultra-responsive, SEO-friendly web platforms, intuitive mobile interfaces, and memorable client solutions. Bringing a solid background in Java Full Stack development, React ecosystem, and professional Figma design to build comprehensive client solutions.",
   location: "Salem, Tamil Nadu, India",
   phone: "+91 9677964825",
-  avatar: "/src/assets/images/gowtham_avatar_1784182926882.jpg",
+  avatar: "/assets/images/gowtham_avatar_1784182926882.jpg",
   experienceYears: 1,
   completedProjects: 10,
   clientSatisfaction: "100%",
@@ -23,6 +24,7 @@ export const CREATOR_INFO = {
     { name: "Logo Design & Branding", category: "Design", level: 92 },
     { name: "Java Full Stack Development", category: "Backend", level: 88 },
     { name: "SEO Optimization & Performance", category: "Marketing", level: 90 },
+    { name: "App Development", category: "Mobile", level: 85 },
   ],
   socials: [
     { name: "GitHub", url: "https://github.com/gowthamcodes-official", icon: "Github" },
@@ -39,7 +41,7 @@ export const PROJECTS: Project[] = [
     subtitle: "FASTag Redesign & Booking Platform",
     description: "Developed and redesigned the KSR Agency FASTag website with a modern responsive interface, sleek scroll animations, and optimized booking flows.",
     longDescription: "Redesigned KSR Agency's primary online hub for automated FASTag processing. Structured with mobile-first layouts, vibrant high-contrast status overlays, and custom UI components to make FASTag registration, recharging, and verification incredibly straightforward. Fully optimized for high SEO performance.",
-    image: "/src/assets/images/ksr_fastag_1784180368593.jpg",
+    image: "/assets/images/ksr_fastag_1784180368593.jpg",
     category: "Web Dev",
     tech: ["React.js", "Tailwind CSS", "Motion", "Figma Design", "SEO Audit"],
     metrics: [
@@ -51,12 +53,29 @@ export const PROJECTS: Project[] = [
     featured: true,
   },
   {
+    id: "beyondcampaign",
+    title: "Beyond Campaign",
+    subtitle: "Inspiring Young Minds Through Meaningful Learning",
+    description: "A learning initiative that inspires children to ask, understand, think, and discover the lifelong value of learning.",
+    longDescription: "Beyond Campaign is focused on creating meaningful learning experiences that nurture curiosity, confidence, creativity, and a love for lifelong learning. The platform encourages children to explore new ideas, develop their thinking, and grow with purpose.",
+    image: "/assets/images/beyond_campaign.jpg",
+    category: "Web Dev",
+    tech: ["React.js", "Tailwind CSS", "Responsive Design", "UI/UX"],
+    metrics: [
+      { label: "Responsive", value: "100%" },
+      { label: "Modern UI", value: "Yes" },
+      { label: "Mobile Ready", value: "Yes" }
+    ],
+    demoUrl: "https://beyondcampaign.co.in/",
+    featured: true,
+  },
+  {
     id: "mano-mercy-supermarket",
     title: "Mano Mercy Supermarket",
     subtitle: "Digital Showcase & Catalog",
     description: "Designed and developed an online supermarket website with product categorization, instant search, and sleek responsive layout design.",
     longDescription: "Mano Mercy Supermarket wanted a vibrant and delightful online grocery catalog. Engineered using React, featuring custom search filters, smooth cart animations, high-resolution product showcase grids, and absolute fidelity on mobile web viewports.",
-    image: "/src/assets/images/manomercy_ui_1784180459402.jpg",
+    image: "/assets/images/manomercy_ui_1784180459402.jpg",
     category: "Web Dev",
     tech: ["React.js", "Tailwind CSS", "Figma Wireframes", "HTML5", "Netlify Deployment"],
     metrics: [
@@ -73,16 +92,16 @@ export const PROJECTS: Project[] = [
     subtitle: "Ethnic Wear E-Commerce Platform",
     description: "Premium ethnic wear platform featuring Next.js frontend/backend architecture, integrated with Razorpay payment and hosted on a private VPS.",
     longDescription: "Creating a robust full-stack e-commerce system for Vimayam Dhotis. Utilizing Next.js for both high-performance frontend server-rendering and back-end API routes, integrated with Razorpay gateway, deployed on an optimized private Linux VPS server.",
-    image: "/src/assets/images/chikoo_logo_1784180406203.jpg",
+    image: "/assets/images/vimayam_dhotis_1784640569622.png",
     category: "E-Commerce",
     tech: ["Next.js (Frontend)", "Next.js (Backend)", "VPS Server Deployment", "Razorpay Payment", "Tailwind CSS"],
     metrics: [
-      { label: "Development Status", value: "Ongoing" },
+      { label: "Development Status", value: "Completed" },
       { label: "Payment Latency", value: "<1.2s" },
       { label: "Server Response", value: "85ms" }
     ],
     featured: true,
-    isOngoing: true,
+    isOngoing: false,
     imageFit: "contain",
   },
   {
@@ -91,7 +110,7 @@ export const PROJECTS: Project[] = [
     subtitle: "Bespoke Menswear Storefront",
     description: "Modern luxury menswear storefront designed in React.js featuring real-time direct-to-WhatsApp order placement integration.",
     longDescription: "An ongoing premium menswear storefront showcase. Developed with a high-fidelity React.js frontend interface integrated with custom WhatsApp action templates, allowing customers to easily inquire, customize, and order products directly from the live catalog.",
-    image: "/src/assets/images/ksr_fashions_1784180391757.jpg",
+    image: "/assets/images/ksr_fashions_1784180391757.jpg",
     category: "E-Commerce",
     tech: ["React.js", "WhatsApp Integration", "Tailwind CSS", "Motion Animations"],
     metrics: [
@@ -100,7 +119,7 @@ export const PROJECTS: Project[] = [
       { label: "Load Time", value: "0.4s" }
     ],
     featured: true,
-    isOngoing: true,
+   
   },
   {
     id: "chikoo-logo",
@@ -108,7 +127,7 @@ export const PROJECTS: Project[] = [
     subtitle: "Premium Gold & Ornate Emblem",
     description: "Designed a premium luxury logo for an ethnic wear brand with traditional Indian design elements and high-definition vectors.",
     longDescription: "Crafted a gorgeous brand identity for CHIKOO Dhoti & Ethnic Wear. Built around an elegant golden letter 'C' embellished with intricate Indian paisley shapes, beautiful peacock feather patterns, and high-end royal blue serif typography.",
-    image: "/src/assets/images/chikoo_logo_1784180406203.jpg",
+    image: "/assets/images/chikoo_logo_1784180406203.jpg",
     category: "Logo Design",
     tech: ["Figma Design", "Adobe Illustrator", "Brand Identity Guidelines", "Luxury Print Strategy"],
     metrics: [
@@ -125,7 +144,7 @@ export const PROJECTS: Project[] = [
     subtitle: "Personal Finance Management UI/UX",
     description: "Designed a clean, glassmorphism dark-mode mobile UI for personal savings and currency tracking.",
     longDescription: "Designed complete screens, interaction guides, and data flows for Money Mate personal finance application. Leveraged dark obsidian backdrops, green neon transaction tags, dynamic dashboard mockups, and structured wireframes to minimize user interaction friction.",
-    image: "/src/assets/images/moneymate_ui_1784180418635.jpg",
+    image: "/assets/images/moneymate_ui_1784180418635.jpg",
     category: "UI/UX",
     tech: ["Figma Workspace", "UI/UX Prototyping", "Dark Theme Guidelines", "User Flows"],
     metrics: [
@@ -142,7 +161,7 @@ export const PROJECTS: Project[] = [
     subtitle: "Construction & Real-Estate UX System",
     description: "Website user interface design highlighting premium structural blueprints, bold yellow motifs, and structural catalogs.",
     longDescription: "Full desktop user interface mockup architected for GEM Builders real-estate enterprise. Focused on strong corporate identity, structured portfolios of constructed real-estates, clear grids, and bold typography hierarchies.",
-    image: "/src/assets/images/gembuilders_ui_1784180431444.jpg",
+    image: "/assets/images/gembuilders_ui_1784180431444.jpg",
     category: "UI/UX",
     tech: ["Figma Web Design", "Layout Grid System", "Brand Identity", "Architectural Wireframes"],
     metrics: [
@@ -159,7 +178,7 @@ export const PROJECTS: Project[] = [
     subtitle: "Vibrant Mobile Food App UI/UX",
     description: "Warm-toned, interactive mobile food delivery prototype design featuring intuitive food catalogs and quick cart drawers.",
     longDescription: "Crafted a beautiful mobile delivery user interface for Quick Byte. Leveraged rich appetizing food visuals, vibrant sunset-orange design patterns, fluid modal sheet overlays, and highly scannable checkouts.",
-    image: "/src/assets/images/quickbyte_ui_1784180445661.jpg",
+    image: "/assets/images/quickbyte_ui_1784180445661.jpg",
     category: "UI/UX",
     tech: ["Mobile App UX", "Wireframe Mockups", "Interactive Prototype", "Figma Layout"],
     metrics: [
@@ -176,7 +195,7 @@ export const PROJECTS: Project[] = [
     subtitle: "Agri-Tech Mobile Companion",
     description: "High-performance Flutter mobile application for Tamil Nadu farmers to track real-time crop pricing, scan leaf diagnostics, and trade directly.",
     longDescription: "Uzhavan Connect is an ongoing high-value agricultural mobile app built with Flutter and Dart. Custom designed to optimize field workflows for farmers in Salem and adjacent regions of Tamil Nadu. Features include live market wholesale pricing indexes, an on-device computer vision tool for real-time crop disease diagnosis, and structured farmer-to-dealer commerce systems. Complete local offline persistence via SQLite handles poor connectivity gracefully.",
-    image: "/src/assets/images/uzhavan_connect_1784634799945.jpg",
+    image: "/assets/images/uzhavan_connect_1784634799945.jpg",
     category: "App Dev",
     tech: ["Flutter (Dart)", "Computer Vision", "SQLite Database", "Firebase Cloud", "Mobile UX Design"],
     metrics: [
